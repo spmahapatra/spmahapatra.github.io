@@ -1,13 +1,31 @@
 ---
 title: Complete Guide to Installing and Configuring Debian on WSL2 in Windows 11
 slug: complete-guide-to-installing-and-configuring-debian-on-wsl2-in-windows-11
-date: '2026-12-01'
+date: '2026-05-04'
 status: published
 description: Before installing Debian on WSL2, verify your Windows 11 environment
   meets the core system and hardware prerequisites.
-tags: []
+tags:
+- wsl2
+- debian
+- windows
+- devops
 section: 7
 topic: linux-wsl2
+prev_slug: ""
+next_slug: install-docker-engine-on-debian
+tested_on:
+- Windows 11 23H2
+- WSL 2.2
+- Debian 12
+platforms:
+- devto
+- medium
+- github
+published_at:
+  devto: https://dev.to/spmahapatra/how-to-set-up-wsl2-on-windows-11-53oi
+  github: https://spmahapatra.github.io/complete-guide-to-installing-and-configuring-debian-on-wsl2-in-windows-11
+  medium: null
 cover_image: https://spmahapatra.github.io/recordings/complete-guide-to-installing-and-configuring-debian-on-wsl2-in-windows-11/wsl2_architecture.svg
 canonical_url: https://spmahapatra.github.io/complete-guide-to-installing-and-configuring-debian-on-wsl2-in-windows-11
 ---

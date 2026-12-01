@@ -14,7 +14,7 @@ slug: install-docker-engine-on-debian
 status: published
 section: 7
 topic: containers
-prev_slug: install-debian-wsl2-windows-11
+prev_slug: complete-guide-to-installing-and-configuring-debian-on-wsl2-in-windows-11
 next_slug: dockerising-and-standardising-compose
 tested_on:
 - Debian 12 (Bookworm)
