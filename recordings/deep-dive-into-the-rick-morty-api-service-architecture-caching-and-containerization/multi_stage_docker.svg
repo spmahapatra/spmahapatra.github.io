@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="multi-stage-docker-title multi-stage-docker-desc" id="multi_stage_docker-root">
+        <title id="multi-stage-docker-title">Multi-stage Docker build architecture</title>
+        <desc id="multi-stage-docker-desc">Multi-stage container build pipeline separating Stage 1 build compilers and dependencies from the lean Stage 2 production runtime image running as non-root appuser.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #multi_stage_docker-root { --color-paper:   #f5f5f5;   
+      --color-ink:     #2d3142;   
+      --color-muted:   #4f5d75;   
+      --color-accent:  #bf4520;   
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #multi_stage_docker-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #multi_stage_docker-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#multi_stage_docker-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="multi_stage_docker-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="multi_stage_docker-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="multi_stage_docker-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <!-- Background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Zones (drawn before arrows and nodes) -->
+        <!-- Stage 1: Builder -->
+        <rect x="228" y="56" width="324" height="344" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.10"/>
+        <rect x="244" y="60" width="164" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="326" y="69" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 1 · BUILDER</text>
+
+        <!-- Stage 2: Runtime -->
+        <rect x="636" y="116" width="284" height="284" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.10"/>
+        <rect x="652" y="120" width="164" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="734" y="129" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">STAGE 2 · RUNTIME</text>
+
+        <!-- Arrows (drawn before nodes) -->
+        <!-- Source -> Compile & Bundle -->
+        <line x1="188" y1="230" x2="260" y2="230" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#multi_stage_docker-arrow)"/>
+        <rect x="196" y="210" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="224" y="219" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COPY SRC</text>
+
+        <!-- Build Toolchain -> Compile & Bundle -->
+        <line x1="390" y1="164" x2="390" y2="196" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#multi_stage_docker-arrow)"/>
+
+        <!-- Compile & Bundle -> Compiled Artifacts -->
+        <line x1="390" y1="264" x2="390" y2="296" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#multi_stage_docker-arrow)"/>
+
+        <!-- Compiled Artifacts -> Non-Root Runtime (headline accent path) -->
+        <line x1="520" y1="330" x2="668" y2="330" stroke="#bf4520" stroke-width="1.5" marker-end="url(#multi_stage_docker-arrow-accent)"/>
+        <rect x="552" y="310" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="594" y="319" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COPY --FROM=1</text>
+
+        <!-- Slim Base OS -> Non-Root Runtime -->
+        <line x1="778" y1="224" x2="778" y2="296" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#multi_stage_docker-arrow)"/>
+        <rect x="786" y="254" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="818" y="263" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FROM SLIM</text>
+
+        <!-- Nodes -->
+        <!-- 1. Source & Dockerfile (input) -->
+        <rect x="40" y="196" width="148" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="196" width="148" height="68" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="48" y="202" width="32" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="64" y="211" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SRC</text>
+        <text x="114" y="232" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Source Context</text>
+        <text x="114" y="248" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">src/ + Dockerfile</text>
+
+        <!-- 2. Build Toolchain (store/base) -->
+        <rect x="260" y="96" width="260" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="260" y="96" width="260" height="68" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="268" y="102" width="36" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="286" y="111" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BASE</text>
+        <text x="390" y="132" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Build Toolchain</text>
+        <text x="390" y="148" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">compilers, headers, dev deps</text>
+
+        <!-- 3. Compile & Bundle (backend) -->
+        <rect x="260" y="196" width="260" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="260" y="196" width="260" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="268" y="202" width="44" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="290" y="211" fill="#2d3142" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BUILD</text>
+        <text x="390" y="232" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Compile &amp; Bundle</text>
+        <text x="390" y="248" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">RUN build --release</text>
+
+        <!-- 4. Compiled Artifacts (focal #1) -->
+        <rect x="260" y="296" width="260" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="260" y="296" width="260" height="68" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.2" fill-opacity="0.08"/>
+        <rect x="268" y="302" width="32" height="12" rx="2" fill="none" stroke="#bf4520" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="284" y="311" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OUT</text>
+        <text x="390" y="332" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Compiled Artifacts</text>
+        <text x="390" y="348" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/out/app binary + static assets</text>
+
+        <!-- 5. Slim Base OS (store/base) -->
+        <rect x="668" y="156" width="220" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="668" y="156" width="220" height="68" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="676" y="162" width="36" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="694" y="171" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BASE</text>
+        <text x="778" y="192" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Slim Base Image</text>
+        <text x="778" y="208" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">distroless / alpine-slim</text>
+
+        <!-- 6. Non-Root Runtime (focal #2) -->
+        <rect x="668" y="296" width="220" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="668" y="296" width="220" height="68" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.2" fill-opacity="0.08"/>
+        <rect x="676" y="302" width="36" height="12" rx="2" fill="none" stroke="#bf4520" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="694" y="311" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROD</text>
+        <text x="778" y="332" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Production Runtime</text>
+        <text x="778" y="348" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">USER appuser (non-root)</text>
+
+        <!-- Editorial callout -->
+        <text x="228" y="436" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif">Build compilers and dev dependencies stay in Stage 1 — omitted from final image.</text>
+
+        <!-- Legend strip -->
+        <line x1="40" y1="528" x2="920" y2="528" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="40" y="552" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+
+        <rect x="120" y="542" width="16" height="12" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="144" y="552" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">ARTIFACT / RUNTIME</text>
+
+        <rect x="304" y="542" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="328" y="552" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">BUILD STEP</text>
+
+        <rect x="448" y="542" width="16" height="12" rx="2" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <text x="472" y="552" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">BASE / INPUT</text>
+
+        <line x1="600" y1="548" x2="628" y2="548" stroke="#bf4520" stroke-width="1.5" marker-end="url(#multi_stage_docker-arrow-accent)"/>
+        <text x="636" y="552" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">STAGE TRANSFER</text>
+      </svg>

@@ -15,7 +15,7 @@ tags:
 section: 7
 topic: containers
 prev_slug: installing-docker-engine-and-minikube-on-debian-based-linux-a-developer-guide
-next_slug: caching-api-calls-efficiently
+next_slug: deep-dive-into-the-rick-morty-api-service-architecture-caching-and-containerization
 tested_on:
 - Docker Engine 26.1
 - Compose v2.27
