@@ -7,7 +7,7 @@ tags: ["docker", "devops", "containers", "tutorial"]
 status: published
 section: 7
 topic: containers
-prev_slug: install-docker-engine-on-debian
+prev_slug: installing-docker-engine-and-minikube-on-debian-based-linux-a-developer-guide
 next_slug: optimizing-dockerfiles-with-multi-stage-builds
 tested_on:
 - Docker Engine 26.1

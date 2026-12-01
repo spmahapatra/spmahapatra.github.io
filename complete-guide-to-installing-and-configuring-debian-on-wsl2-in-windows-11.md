@@ -13,7 +13,7 @@ tags:
 section: 7
 topic: linux-wsl2
 prev_slug: ""
-next_slug: install-docker-engine-on-debian
+next_slug: installing-docker-engine-and-minikube-on-debian-based-linux-a-developer-guide
 tested_on:
 - Windows 11 23H2
 - WSL 2.2
