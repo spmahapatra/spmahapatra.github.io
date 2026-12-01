@@ -14,7 +14,7 @@ slug: caching-api-calls-efficiently
 status: published
 section: 7
 topic: containers
-prev_slug: optimizing-dockerfiles-with-multi-stage-builds
+prev_slug: standardizing-docker-compose-v2-and-optimizing-dockerfiles-with-multi-stage-builds
 next_slug: ""
 tested_on:
 - Python 3.11 / Flask 3.0

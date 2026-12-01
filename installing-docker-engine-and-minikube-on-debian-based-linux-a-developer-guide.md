@@ -15,7 +15,7 @@ tags:
 section: 7
 topic: containers
 prev_slug: complete-guide-to-installing-and-configuring-debian-on-wsl2-in-windows-11
-next_slug: dockerising-and-standardising-compose
+next_slug: standardizing-docker-compose-v2-and-optimizing-dockerfiles-with-multi-stage-builds
 tested_on:
 - Debian 12 (Bookworm)
 - Docker Engine 26.1
