@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ecr-iam-flow-title ecr-iam-flow-desc" id="ecr_architecture_iam-root">
+        <title id="ecr-iam-flow-title">AWS ECR Architecture and IAM Least-Privilege Flow</title>
+        <desc id="ecr-iam-flow-desc">Architecture diagram illustrating Ubuntu 24.04 client authentication via AWS CLI v2 token generation targeting ECR container and chart repositories through least-privilege IAM boundaries.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #ecr_architecture_iam-root { --color-paper:   #f5f5f5;   
+      --color-ink:     #2d3142;   
+      --color-muted:   #4f5d75;   
+      --color-accent:  #bf4520;   
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #ecr_architecture_iam-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #ecr_architecture_iam-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#ecr_architecture_iam-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="ecr_architecture_iam-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="ecr_architecture_iam-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="ecr_architecture_iam-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <!-- Paper background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- ZONES (drawn before arrows and nodes) -->
+        <!-- Zone 1: Ubuntu 24.04 Host -->
+        <rect x="28" y="56" width="268" height="424" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.12"/>
+        <rect x="44" y="60" width="136" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="112" y="69" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">UBUNTU 24.04 HOST</text>
+
+        <!-- Zone 2: IAM Least-Privilege Boundaries -->
+        <rect x="368" y="56" width="224" height="424" rx="8" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.03" stroke-opacity="0.35"/>
+        <rect x="384" y="60" width="192" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="480" y="69" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">IAM LEAST-PRIVILEGE</text>
+
+        <!-- Zone 3: AWS ECR Endpoints -->
+        <rect x="664" y="56" width="268" height="424" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.12"/>
+        <rect x="680" y="60" width="144" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="752" y="69" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">AWS ECR ENDPOINTS</text>
+
+        <!-- ARROWS (drawn before nodes) -->
+        <!-- 1. AWS CLI v2 -> GetAuthorizationToken (focal accent path) -->
+        <line x1="280" y1="144" x2="392" y2="144" stroke="#bf4520" stroke-width="1.2" marker-end="url(#ecr_architecture_iam-arrow-accent)"/>
+        <rect x="292" y="120" width="88" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="336" y="131" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AUTH REQUEST</text>
+
+        <!-- 2. GetAuthorizationToken -> ECR Auth Endpoint -->
+        <line x1="568" y1="144" x2="688" y2="144" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#ecr_architecture_iam-arrow-link)"/>
+        <rect x="588" y="120" width="80" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="628" y="131" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">STS / SIGV4</text>
+
+        <!-- 3. AWS CLI v2 -> Docker Daemon (local token handoff) -->
+        <line x1="178" y1="184" x2="178" y2="236" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#ecr_architecture_iam-arrow)"/>
+        <rect x="186" y="202" width="76" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="224" y="213" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TOKEN PIPE</text>
+
+        <!-- 4. AWS CLI v2 -> Helm Client (local token handoff along left gutter) -->
+        <path d="M 76,144 H 52 Q 44,144 44,152 V 400 Q 44,408 52,408 H 76" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#ecr_architecture_iam-arrow)"/>
+
+        <!-- 5. Docker Daemon -> Repository Actions -->
+        <path d="M 280,276 H 328 Q 336,276 336,284 V 316 Q 336,324 344,324 H 392" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ecr_architecture_iam-arrow)"/>
+        <rect x="284" y="252" width="68" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="318" y="263" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IMAGE OPS</text>
+
+        <!-- 6. Helm Client -> Repository Actions -->
+        <path d="M 280,408 H 328 Q 336,408 336,400 V 372 Q 336,364 344,364 H 392" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ecr_architecture_iam-arrow)"/>
+        <rect x="284" y="416" width="68" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="318" y="427" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHART OPS</text>
+
+        <!-- 7. Repository Actions -> App Container Repo -->
+        <path d="M 568,324 H 620 Q 628,324 628,316 V 284 Q 628,276 636,276 H 688" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#ecr_architecture_iam-arrow-link)"/>
+        <rect x="612" y="252" width="72" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="648" y="263" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS / OCI</text>
+
+        <!-- 8. Repository Actions -> Helm Chart Repo -->
+        <path d="M 568,364 H 620 Q 628,364 628,372 V 400 Q 628,408 636,408 H 688" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#ecr_architecture_iam-arrow-link)"/>
+        <rect x="612" y="416" width="72" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="648" y="427" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS / OCI</text>
+
+        <!-- NODES -->
+        <!-- Node 1: AWS CLI v2 -->
+        <rect x="76" y="104" width="204" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="76" y="104" width="204" height="80" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="88" y="116" width="36" height="16" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.18"/>
+        <text x="106" y="127" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">CLI</text>
+        <text x="88" y="152" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">AWS CLI v2</text>
+        <text x="88" y="168" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">ecr get-login-password</text>
+
+        <!-- Node 2: Docker Daemon -->
+        <rect x="76" y="236" width="204" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="76" y="236" width="204" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="88" y="248" width="60" height="16" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.18"/>
+        <text x="118" y="259" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">RUNTIME</text>
+        <text x="88" y="284" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">Docker Daemon</text>
+        <text x="88" y="300" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">docker login · push/pull</text>
+
+        <!-- Node 3: Helm Client -->
+        <rect x="76" y="368" width="204" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="76" y="368" width="204" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="88" y="380" width="80" height="16" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.18"/>
+        <text x="128" y="391" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">OCI CLIENT</text>
+        <text x="88" y="416" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">Helm Client</text>
+        <text x="88" y="432" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">helm registry login</text>
+
+        <!-- Node 4: GetAuthorizationToken (Focal IAM Boundary) -->
+        <rect x="392" y="104" width="176" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="392" y="104" width="176" height="80" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.2" fill-opacity="0.08"/>
+        <rect x="404" y="116" width="112" height="16" rx="2" fill="#f5f5f5" stroke="#bf4520" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="460" y="127" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">IAM · RESOURCE *</text>
+        <text x="404" y="152" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">GetAuthorizationToken</text>
+        <text x="404" y="168" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">12h base64 auth token</text>
+
+        <!-- Node 5: Scoped Repository Policy -->
+        <rect x="392" y="288" width="176" height="112" rx="6" fill="#f5f5f5"/>
+        <rect x="392" y="288" width="176" height="112" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.05" stroke-opacity="0.50"/>
+        <rect x="404" y="300" width="116" height="16" rx="2" fill="#f5f5f5" stroke="#bf4520" stroke-width="0.8" stroke-opacity="0.35"/>
+        <text x="462" y="311" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">IAM · SCOPED ARN</text>
+        <text x="404" y="340" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">Repository Actions</text>
+        <text x="404" y="360" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">arn:aws:ecr:...:repo/*</text>
+        <text x="404" y="376" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">BatchGetImage · PutImage</text>
+
+        <!-- Node 6: ECR Auth Endpoint -->
+        <rect x="688" y="104" width="220" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="688" y="104" width="220" height="80" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <rect x="700" y="116" width="104" height="16" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.18"/>
+        <text x="752" y="127" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">CONTROL PLANE</text>
+        <text x="700" y="152" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">ECR Auth Endpoint</text>
+        <text x="700" y="168" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">api.ecr.{region}.amazonaws</text>
+
+        <!-- Node 7: App Container Repo -->
+        <rect x="688" y="236" width="220" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="688" y="236" width="220" height="80" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="700" y="248" width="84" height="16" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.18"/>
+        <text x="742" y="259" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">OCI IMAGES</text>
+        <text x="700" y="284" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">App Container Repo</text>
+        <text x="700" y="300" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">dkr.ecr.{region}.amazonaws</text>
+
+        <!-- Node 8: Helm Chart Repo -->
+        <rect x="688" y="368" width="220" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="688" y="368" width="220" height="80" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="700" y="380" width="84" height="16" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.18"/>
+        <text x="742" y="391" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.14em">OCI CHARTS</text>
+        <text x="700" y="416" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" font-weight="600">Helm Chart Repo</text>
+        <text x="700" y="432" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">oci://{acct}.dkr.ecr/charts</text>
+
+        <!-- LEGEND STRIP -->
+        <line x1="28" y1="516" x2="932" y2="516" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+
+        <!-- Legend item 1: Focal IAM -->
+        <rect x="28" y="536" width="16" height="12" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1.2" fill-opacity="0.08"/>
+        <text x="52" y="545" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">WILDCARD AUTH</text>
+
+        <!-- Legend item 2: Scoped IAM -->
+        <rect x="164" y="536" width="16" height="12" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" stroke-dasharray="3,2" fill-opacity="0.05" stroke-opacity="0.50"/>
+        <text x="188" y="545" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">SCOPED ARN POLICY</text>
+
+        <!-- Legend item 3: Local Client -->
+        <rect x="328" y="536" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="352" y="545" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">HOST CLIENT</text>
+
+        <!-- Legend item 4: ECR Store -->
+        <rect x="456" y="536" width="16" height="12" rx="2" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <text x="480" y="545" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">ECR REPOSITORY</text>
+
+        <!-- Legend item 5: HTTPS / API -->
+        <line x1="600" y1="542" x2="624" y2="542" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#ecr_architecture_iam-arrow-link)"/>
+        <text x="632" y="545" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">AWS API / OCI</text>
+
+        <!-- Legend item 6: Local Pipe -->
+        <line x1="744" y1="542" x2="768" y2="542" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#ecr_architecture_iam-arrow)"/>
+        <text x="776" y="545" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.08em">LOCAL TOKEN PIPE</text>
+      </svg>
