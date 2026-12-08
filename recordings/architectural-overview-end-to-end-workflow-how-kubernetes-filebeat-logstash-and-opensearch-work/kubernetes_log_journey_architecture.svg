@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="100%">
+  <defs>
+    <!-- Arrowhead marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9"/>
+    </marker>
+    
+    <!-- Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+
+    <!-- Shadows -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+
+<feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bg-grad)" rx="12"/>
+
+  <!-- TITLE & CAPTION -->
+  <g transform="translate(48, 40)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="700" fill="#0f172a">End-to-End Kubernetes Centralized Logging Architecture</text>
+    <text x="0" y="24" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="400" fill="#64748b">Complete architectural overview of log journey from container stdout/stderr to OpenSearch Dashboards</text>
+  </g>
+
+  <!-- ==================== LAYER 1: KUBERNETES WORKER NODES ==================== -->
+  <g transform="translate(48, 100)" filter="url(#shadow)">
+    <!-- Boundary Box -->
+    <rect width="250" height="380" rx="10" fill="url(#card-grad)" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Header Badge -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 240 0 A 10 10 0 0 1 250 10 L 250 42 L 0 42 Z" fill="#eff6ff"/>
+    <rect x="0" y="40" width="250" height="2" fill="#dbeafe"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">KUBERNETES WORKER NODE</text>
+
+    <!-- Pods Box -->
+    <g transform="translate(20, 62)">
+      <rect width="210" height="120" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="15" y="25" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1e40af">Application Pods</text>
+      
+      <!-- Pod 1 -->
+      <rect x="15" y="38" width="85" height="60" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+      <text x="57.5" y="62" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#1e3a8a" text-anchor="middle">Container A</text>
+      <text x="57.5" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9" fill="#60a5fa" text-anchor="middle">stdout / stderr</text>
+
+      <!-- Pod 2 -->
+      <rect x="110" y="38" width="85" height="60" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+      <text x="152.5" y="62" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#1e3a8a" text-anchor="middle">Container B</text>
+      <text x="152.5" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9" fill="#60a5fa" text-anchor="middle">stdout / stderr</text>
+    </g>
+
+    <!-- Container Runtime Storage Path -->
+    <g transform="translate(20, 194)">
+      <rect width="210" height="45" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="15" y="27" font-family="system-ui, monospace" font-size="11" fill="#475569">/var/log/pods/*</text>
+      <circle cx="190" cy="22" r="8" fill="#e2e8f0"/>
+      <path d="M 187 22 L 193 22 M 190 19 L 190 25" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Filebeat DaemonSet -->
+    <g transform="translate(20, 251)">
+      <rect width="210" height="105" rx="6" fill="#fef3c7" stroke="#fde68a" stroke-width="1"/>
+      <text x="15" y="24" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#92400e">Filebeat DaemonSet</text>
+      <text x="15" y="44" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#b45309">Reads container logs,</text>
+      <text x="15" y="58" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#b45309">adds K8s metadata &amp; tags</text>
+
+      <!-- Output port tag -->
+      <rect x="135" y="72" width="60" height="20" rx="3" fill="#fef9c3" stroke="#fde047" stroke-width="1"/>
+      <text x="165" y="86" font-family="system-ui, monospace" font-size="9" font-weight="600" fill="#854d0e" text-anchor="middle">TCP 5044</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== LAYER 2: LOGSTASH PIPELINE ==================== -->
+  <g transform="translate(348, 100)" filter="url(#shadow)">
+    <!-- Boundary Box -->
+    <rect width="220" height="380" rx="10" fill="url(#card-grad)" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Header Badge -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 210 0 A 10 10 0 0 1 220 10 L 220 42 L 0 42 Z" fill="#ecfdf5"/>
+    <rect x="0" y="40" width="220" height="2" fill="#a7f3d0"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#047857">LOGSTASH PIPELINE</text>
+
+    <!-- Ingest Pipeline Steps -->
+    <g transform="translate(20, 62)">
+      <!-- Input -->
+      <rect width="180" height="55" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+      <text x="15" y="23" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#065f46">Beats Input Plugin</text>
+      <text x="15" y="39" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#059669">Receives secure stream</text>
+    </g>
+
+    <g transform="translate(20, 137)">
+      <!-- Filter / Grok -->
+      <rect width="180" height="85" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+      <text x="15" y="23" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#065f46">Filter &amp; Parsing</text>
+      <text x="15" y="42" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#059669">• Grok parsing (JSON/Syslog)</text>
+      <text x="15" y="58" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#059669">• GeoIP enrichment</text>
+      <text x="15" y="74" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#059669">• Conditional Routing</text>
+    </g>
+
+    <g transform="translate(20, 242)">
+      <!-- Output -->
+      <rect width="180" height="114" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+      <text x="15" y="23" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#065f46">Bulk Output</text>
+      <text x="15" y="42" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#059669">OpenSearch REST API</text>
+      
+      <rect x="15" y="58" width="150" height="38" rx="4" fill="#d1fae5" stroke="#a7f3d0" stroke-width="1"/>
+      <text x="90" y="75" font-family="system-ui, monospace" font-size="9" font-weight="600" fill="#047857" text-anchor="middle">POST /_bulk</text>
+      <text x="90" y="89" font-family="system-ui, monospace" font-size="8" fill="#065f46" text-anchor="middle">HTTPS 9200</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== LAYER 3: OPENSEARCH & DASHBOARDS ==================== -->
+  <g transform="translate(618, 100)" filter="url(#shadow)">
+    <!-- Boundary Box -->
+    <rect width="294" height="380" rx="10" fill="url(#card-grad)" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Header Badge -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 284 0 A 10 10 0 0 1 294 10 L 294 42 L 0 42 Z" fill="#faf5ff"/>
+    <rect x="0" y="40" width="294" height="2" fill="#e9d5ff"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#7e22ce">OPENSEARCH ANALYTICS LAYER</text>
+
+    <!-- OpenSearch Cluster Box -->
+    <g transform="translate(20, 62)">
+      <rect width="254" height="180" rx="6" fill="#faf5ff" stroke="#f3e8ff" stroke-width="1"/>
+      <text x="15" y="23" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#6b21a8">OpenSearch Cluster</text>
+
+      <!-- Primary Shard -->
+      <rect x="15" y="38" width="105" height="55" rx="4" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="1"/>
+      <text x="67.5" y="60" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" font-weight="600" fill="#581c87" text-anchor="middle">Primary Shard</text>
+      <text x="67.5" y="76" font-family="system-ui, monospace" font-size="8" fill="#7e22ce" text-anchor="middle">log-stash-000001</text>
+
+      <!-- Replica Shard -->
+      <rect x="134" y="38" width="105" height="55" rx="4" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="1"/>
+      <text x="186.5" y="60" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" font-weight="600" fill="#581c87" text-anchor="middle">Replica Shard</text>
+      <text x="186.5" y="76" font-family="system-ui, monospace" font-size="8" fill="#7e22ce" text-anchor="middle">High Availability</text>
+
+      <!-- ISM / Index Lifecycle -->
+      <rect x="15" y="105" width="224" height="55" rx="4" fill="#ffffff" stroke="#e9d5ff" stroke-width="1"/>
+      <text x="127" y="127" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" font-weight="600" fill="#6b21a8" text-anchor="middle">Index State Management (ISM)</text>
+      <text x="127" y="145" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9" fill="#9333ea" text-anchor="middle">Hot → Warm → Cold → Delete Lifecycle</text>
+    </g>
+
+    <!-- OpenSearch Dashboards UI Layer -->
+    <g transform="translate(20, 255)">
+      <rect width="254" height="95" rx="6" fill="#f3e8ff" stroke="#e9d5ff" stroke-width="1"/>
+      <text x="15" y="24" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#6b21a8">OpenSearch Dashboards UI</text>
+      <text x="15" y="44" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#7e22ce">• Log Discovery &amp; Exploration</text>
+      <text x="15" y="62" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#7e22ce">• Visualizations &amp; Security Alerts</text>
+    </g>
+  </g>
+
+
+  <!-- ==================== CONNECTING ARROWS ==================== -->
+  
+  <!-- Arrow 1: Pods to Runtime Storage -->
+  <path d="M 152 248 L 152 254" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- Arrow 2: Runtime Storage to Filebeat -->
+  <path d="M 152 305 L 152 313" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- Arrow 3: Filebeat to Logstash (Network Hop) -->
+  <g>
+    <path d="M 278 402 L 313 402.5" stroke="#0ea5e9" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)"/>
+    <!-- Protocol badge -->
+    <rect x="281" y="383" width="30" height="15" rx="3" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1"/>
+    <text x="296" y="394" font-family="system-ui, monospace" font-size="7" font-weight="700" fill="#0369a1" text-anchor="middle">TCP</text>
+  </g>
+
+  <!-- Arrow 4: Logstash Pipeline Internal flow (handled structurally inside group, but show explicit step-to-step) -->
+  <!-- (internal steps stacked vertically) -->
+
+  <!-- Arrow 5: Logstash to OpenSearch (Network Hop) -->
+  <g>
+    <path d="M 568 402 L 618 402" stroke="#0ea5e9" stroke-width="2.5" fill="none" marker-end="url(#arrow-blue)"/>
+    <!-- Protocol badge -->
+    <rect x="578" y="383" width="32" height="15" rx="3" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1"/>
+    <text x="594" y="394" font-family="system-ui, monospace" font-size="7" font-weight="700" fill="#0369a1" text-anchor="middle">REST</text>
+  </g>
+
+  <!-- Arrow 6: OpenSearch Shards to Dashboards -->
+  <path d="M 745 315 L 745 352" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+</svg>
