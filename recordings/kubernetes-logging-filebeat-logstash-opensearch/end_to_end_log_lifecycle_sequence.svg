@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="100%">
+  <defs>
+    <!-- Background & Drop Shadow -->
+    <rect width="100%\" height="100%\" fill="#f8fafc" rx="12"/>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#3b82f6" flood-opacity="0.15"/>
+    </filter>
+
+    <!-- Arrowhead Marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="960" height="540" fill="#f8fafc" rx="12"/>
+  <rect width="960" height="540" fill="none" stroke="#e2e8f0" stroke-width="1" rx="12"/>
+
+  <!-- ==================== HEADER SECTION ==================== -->
+  <g transform="translate(48, 36)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Step-by-Step Log Lifecycle and Data Transformation Sequence</text>
+    <text x="0" y="22" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="400" fill="#64748b">Sequential data transformation stages of a single container log line: Capture, Enrichment, Structuring, Indexing, and Visualization.</text>
+  </g>
+
+  <!-- ==================== FLOW CONNECTORS ==================== -->
+  <g fill="none" stroke-width="2">
+    <!-- Tier 1 to 2 -->
+    <path d="M 185 240 L 215 240" stroke="#64748b" marker-end="url(#arrow)"/>
+    <!-- Tier 2 to 3 -->
+    <path d="M 355 240 L 385 240" stroke="#64748b" marker-end="url(#arrow)"/>
+    <!-- Tier 3 to 4 -->
+    <path d="M 525 240 L 555 240" stroke="#64748b" marker-end="url(#arrow)"/>
+    <!-- Tier 4 to 5 -->
+    <path d="M 695 240 L 725 240" stroke="#3b82f6" marker-end="url(#arrow-blue)"/>
+  </g>
+
+  <!-- ==================== STAGE CARDS (TIERS 1-5) ==================== -->
+
+  <!-- TIER 1: Raw Container stdout -->
+  <g transform="translate(40, 140)" filter="url(#shadow)">
+    <rect width="145" height="230" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+    <rect width="145" height="36" fill="#f1f5f9" rx="8" clip-path="inset(0 0 16px 0)"/>
+    <text x="16" y="23" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155">1. Raw stdout</text>
+    <line x1="0" y1="36" x2="145" y2="36" stroke="#cbd5e1" stroke-width="1"/>
+    
+    <!-- Content / Payload Box -->
+    <rect x="12" y="48" width="121" height="16
+
+2" fill="#0f172a" rx="6"/>
+    <text x="20" y="68" font-family="monospace" font-size="9" fill="#38bdf8"># Container Stream</text>
+    <text x="20" y="88" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">2023-10-27T</text>
+    <text x="20" y="102" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">10:14:22Z [INFO]</text>
+    <text x="20" y="116" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">User auth ok:</text>
+    <text x="20" y="130" font-family="monospace" font-size="9" fill="#34d399" xml:space="preserve">uid=4921</text>
+    <text x="20" y="144" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">latency=45ms</text>
+  </g>
+
+  <!-- TIER 2: Filebeat Metadata Injection -->
+  <g transform="translate(210, 140)" filter="url(#shadow)">
+    <rect width="145" height="230" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+    <rect width="145" height="36" fill="#f1f5f9" rx="8" clip-path="inset(0 0 16px 0)"/>
+    <text x="16" y="23" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155">2. Filebeat Meta</text>
+    <line x1="0" y1="36" x2="145" y2="36" stroke="#cbd5e1" stroke-width="1"/>
+    
+    <!-- Content / Payload Box -->
+    <rect x="12" y="48" width="121" height="162" fill="#0f172a" rx="6"/>
+    <text x="20" y="68" font-family="monospace" font-size="9" fill="#38bdf8"># Agent Harvest</text>
+    <text x="20" y="88" font-family="monospace" font-size="9" fill="#cbd5e1" xml:space="preserve">input: {type: log}</text>
+    <text x="20" y="104" font-family="monospace" font-size="9" fill="#34d399" xml:space="preserve">k8s: {pod: api-7x}</text>
+    <text x="20" y="120" font-family="monospace" font-size="9" fill="#cbd5e1" xml:space="preserve">host: ip-10-0-1</text>
+    <text x="20" y="136" font-family="monospace" font-size="9" fill="#fbbf24" xml:space="preserve">message: "2023...</text>
+    <text x="20" y="152" font-family="monospace" font-size="9" fill="#fbbf24" xml:space="preserve">  User auth ok..."</text>
+  </g>
+
+  <!-- TIER 3: Logstash Grok Structured JSON -->
+  <g transform="translate(380, 140)" filter="url(#shadow)">
+    <rect width="145" height="230" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" rx="8"/>
+    <rect width="145" height="36" fill="#eff6ff" rx="8" clip-path="inset(0 0 16px 0)"/>
+    <text x="16" y="23" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e40af">3. Logstash Grok</text>
+    <line x1="0" y1="36" x2="145" y2="36" stroke="#bfdbfe" stroke-width="1"/>
+    
+    <!-- Content / Payload Box -->
+    <rect x="12" y="48" width="121" height="162" fill="#0f172a" rx="6"/>
+    <text x="20" y="68" font-family="monospace" font-size="9" fill="#38bdf8"># JSON Parse</text>
+    <text x="20" y="86" font-family="monospace" font-size="9" fill="#34d399" xml:space="preserve">{</text>
+    <text x="20" y="100" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">  "level": "INFO",</text>
+    <text x="20" y="114" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">  "user_id": 4921,</text>
+    <text x="20" y="128" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">  "latency": 45,</text>
+    <text x="20" y="142" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">  "service": "auth"</text>
+    <text x="20" y="156" font-family="monospace" font-size="9" fill="#34d399" xml:space="preserve">}</text>
+  </g>
+
+  <!-- TIER 4: OpenSearch Shard Indexing -->
+  <g transform="translate(550, 140)" filter="url(#shadow)">
+    <rect width="145" height="230" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+    <rect width="145" height="36" fill="#f1f5f9" rx="8" clip-path="inset(0 0 16px 0)"/>
+    <text x="16" y="23" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155">4. OpenSearch</text>
+    <line x1="0" y1="36" x2="145" y2="36" stroke="#cbd5e1" stroke-width="1"/>
+    
+    <!-- Content / Payload Box -->
+    <rect x="12" y="48" width="121" height="162" fill="#0f172a" rx="6"/>
+    <text x="20" y="68" font-family="monospace" font-size="9" fill="#38bdf8"># Lucene Shard</text>
+    <text x="20" y="88" font-family="monospace" font-size="9" fill="#94a3b8" xml:space="preserve">Index: logs-2023.10</text>
+    <text x="20" y="108" font-family="monospace" font-size="9" fill="#34d399" xml:space="preserve">_id: "XJ-982-a"</text>
+    <text x="20" y="128" font-family="monospace" font-size="9" fill="#e2e8f0" xml:space="preserve">_version: 1</text>
+    <text x="20" y="148" font-family="monospace" font-size="9" fill="#fbbf24" xml:space="preserve">status: indexed</text>
+  </g>
+
+  <!-- TIER 5: OpenSearch Dashboards UI -->
+  <g transform="translate(720, 140)" filter="url(#glow)">
+    <rect width="200" height="230" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" rx="8"/>
+    <rect width="200" height="36" fill="#eff6ff" rx="8" clip-path="inset(0 0 16px 0)"/>
+    <text x="16" y="23" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e40af">5. Dashboards UI</text>
+    <line x1="0" y1="36" x2="200" y2="36" stroke="#bfdbfe" stroke-width="1"/>
+    
+    <!-- Content / UI Mockup -->
+    <rect x="14" y="48" width="172" height="162" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+    
+    <!-- Mini UI Header -->
+    <rect x="22" y="58" width="156" height="20" fill="#e2e8f0" rx="4"/>
+    <circle cx="32" cy="68" r="3" fill="#ef4444"/>
+    <circle cx="42" cy="68" r="3" fill="#f59e0b"/>
+    <circle cx="52" cy="68" r="3" fill="#10b981"/>
+    <text x="64" y="72" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#475569">Discover View</text>
+
+    <!-- Mini UI Rows -->
+    <rect x="22" y="86" width="156" height="24" fill="#ffffff" stroke="#cbd5e1" rx="3"/>
+    <text x="28" y="102" font-family="monospace" font-size="8" fill="#0f172a">INFO  auth  45ms</text>
+
+    <rect x="22" y="114" width="156" height="24" fill="#ffffff" stroke="#cbd5e1" rx="3"/>
+    <text x="28" y="130" font-family="monospace" font-size="8" fill="#0f172a">INFO  api   12ms</text>
+
+    <rect x="22" y="142" width="156" height="60" fill="#1e293b" rx="4"/>
+    <text x="28" y="156" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#38bdf8">Aggregated Metric</text>
+    <text x="28" y="178" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#34d399">45.2 ms</text>
+    <text x="82" y="177" font-family="system-ui, sans-serif" font-size="8" fill="#94a3b8">Avg Latency</text>
+  </g>
+
+  <!-- ==================== FOOTER CAPTION ==================== -->
+  <g transform="translate(48, 480)">
+    <rect x="0" y="0" width="864" height="36" fill="#e2e8f0" opacity="0.5" rx="6"/>
+    <text x="16" y="23" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="500" fill="#334155">
+      <tspan font-weight="700" fill="#0f172a">Pipeline Architecture Notes:</tspan> Container stdout logs stream asynchronously, parsed reliably via Logstash filters, stored in optimized Lucene inverted indices, and visualized instantly.
+    </text>
+  </g>
+</svg>
